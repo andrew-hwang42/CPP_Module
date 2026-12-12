@@ -6,7 +6,7 @@
 /*   By: ahwang <ahwang@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 06:43:05 by ahwang            #+#    #+#             */
-/*   Updated: 2026/12/12 07:04:35 by ahwang           ###   ########.fr       */
+/*   Updated: 2026/12/12 15:54:51 by ahwang           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,19 +69,6 @@ int	main(int argc, char **argv)
 		
 		std::stack<int>	s(mstack);
 		std::cout << "* MutantStack is copied to std::stack *" << std::endl;
-
-		MutantStack<int>::iterator	it_ = mstack.begin();
-		MutantStack<int>::iterator	ite_ = mstack.end();
-		std::cout << "* using iterator of MutantStack (std::stack doesn't have iterator) *"
-			<< std::endl;
-
-		std::cout << CYAN << "copied stack: ";
-		while (it_ != ite_)
-		{
-			std::cout << *it_ << ' ';
-			++it_;
-		}
-		std::cout << BLACK << std::endl;
 	}
 
 	std::cout << std::endl;
@@ -127,16 +114,6 @@ int	main(int argc, char **argv)
 		
 		std::list<int>	s(list);
 		std::cout << "* list is copied *" << std::endl;
-
-		std::list<int>::iterator	it_ = s.begin();
-		std::list<int>::iterator	ite_ = s.end();
-		std::cout << CYAN << "copied list: ";
-		while (it_ != ite_)
-		{
-			std::cout << *it_ << ' ';
-			++it_;
-		}
-		std::cout << BLACK << std::endl;
 	}
 
 	return (0);
