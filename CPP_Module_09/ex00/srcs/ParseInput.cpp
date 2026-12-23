@@ -6,7 +6,7 @@
 /*   By: ahwang <ahwang@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 14:21:17 by ahwang            #+#    #+#             */
-/*   Updated: 2026/12/20 15:32:26 by ahwang           ###   ########.fr       */
+/*   Updated: 2026/12/23 12:36:20 by ahwang           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ ParseInput::ParseInput(char *filename, BitcoinExchange &btc)
 		if(verifyLine(line) == false)
 			continue ;
 		// process exchange
-		btc.processExchange(getDate(), getValue());	
+		btc.processExchange(getDate(), getValue());
 	}
 	if (empty == 0)
 		std::cout << "Error: file does not have any content" << std::endl;
@@ -125,8 +125,13 @@ bool	ParseInput::isValidValue(const std::string &valueStr, float &parsedValue)
 	// check numbers	
 	for (size_t i = 0; i < valueStr.length(); i++)
 	{
+		if (valueStr[0] == '-')
+			continue ;
 		if (!isdigit(valueStr[i]))
-			return (false);
+		{
+			if (valueStr[i] != '.')
+				return (false);
+		}
 	}
 
 	float	tmp = 0.0f;
@@ -135,14 +140,14 @@ bool	ParseInput::isValidValue(const std::string &valueStr, float &parsedValue)
 	iss >> tmp;
 
 	// check if value is not positive
-	if (tmp <= 0)
+	if (tmp < 0.0f)
 	{
 		std::cerr << "Error: not a positive number." << std::endl;
 		return (false);
 	}
 
 	// check if value is too large
-	if (tmp > 1000)
+	if (tmp > 1000.0f)
 	{
 		std::cerr << "Error: too large a number." << std::endl;
 		return (false);

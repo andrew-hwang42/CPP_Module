@@ -6,11 +6,15 @@
 /*   By: ahwang <ahwang@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 15:59:15 by ahwang            #+#    #+#             */
-/*   Updated: 2026/12/20 16:00:30 by ahwang           ###   ########.fr       */
+/*   Updated: 2026/12/23 12:45:35 by ahwang           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../incs/RPN.hpp"
+
+RPN::RPN()
+{
+}
 
 RPN::RPN(std::string input)
 {
